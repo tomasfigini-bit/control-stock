@@ -1,0 +1,25 @@
+{% extends "stock/base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3">Movimientos</h1>
+  <a class="btn btn-primary" href="{% url 'movimiento_nuevo' %}">Nuevo movimiento</a>
+</div>
+<table class="table table-striped bg-white">
+  <thead>
+    <tr><th>Fecha</th><th>Insumo</th><th>Tipo</th><th>Cantidad</th><th>Motivo</th></tr>
+  </thead>
+  <tbody>
+    {% for m in movimientos %}
+    <tr>
+      <td>{{ m.fecha|date:"d/m/Y" }}</td>
+      <td>{{ m.insumo.nombre }}</td>
+      <td>{{ m.get_tipo_display }}</td>
+      <td>{{ m.cantidad }} {{ m.insumo.unidad }}</td>
+      <td>{{ m.motivo }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5">Todavía no hay movimientos.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

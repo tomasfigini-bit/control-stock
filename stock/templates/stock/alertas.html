@@ -1,0 +1,20 @@
+{% extends "stock/base.html" %}
+{% block content %}
+<h1 class="h3 mb-3">Alertas de stock mínimo</h1>
+<table class="table table-striped bg-white">
+  <thead>
+    <tr><th>Insumo</th><th>Stock actual</th><th>Stock mínimo</th></tr>
+  </thead>
+  <tbody>
+    {% for i in insumos %}
+    <tr class="table-danger">
+      <td>{{ i.nombre }}</td>
+      <td>{{ i.stock_actual }} {{ i.unidad }}</td>
+      <td>{{ i.stock_minimo }} {{ i.unidad }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="3">No hay insumos por debajo del mínimo.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
